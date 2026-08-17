@@ -3,13 +3,10 @@ Transitioning Ugreen NAS hardware to a Proxmox hypervisor for scalable self-host
 
 Replacing UGOS with Proxmox (UGREEN DXP6800 Pro)
 
-Part 1 of the homelab series on Davey-80. This page covers the very first step: backing up/documenting the stock UGOS, wiping it, and installing Proxmox VE — with Xpenology coming back afterwards as a VM.
+Part 1 of the homelab series on Davey-80. This page covers the very first step: backing up/documenting the stock UGOS, fabric settings restore, and installing Proxmox VE — with Xpenology coming back afterwards as a VM.
 
 🔰 New to this?
 
-Three terms that keep coming back:
-
-Term	What it is
 UGOS	The NAS operating system that ships by default on the UGREEN DXP6800 Pro (comparable to Synology's DSM, but UGREEN's own).
 Proxmox (VE)	A hypervisor: an OS that has no NAS features of its own, but lets you run multiple virtual machines (VMs) and containers side by side. Instead of "one fixed NAS OS", you get a platform that can host several systems at once.
 Xpenology	An unofficial way to run Synology's DSM (the OS that runs on real Synology NAS devices) on non-Synology hardware — in this case, as a VM inside Proxmox.
@@ -25,6 +22,8 @@ Xpenology is not officially supported by Synology. Use at your own risk.
 Tested on the UGREEN DXP6800 Pro (Intel i5-1235U, 10 cores / 12 threads, iGPU Iris Xe / Quick Sync, 8 GB Samsung RAM @ 5600 MHz). Other UGREEN models may differ in BIOS access and network chipset.
 
 ✅ Requirements
+I have decided to install 2 extra NVMe drives in the Ugreen: 1.) a 128GB purely for the Proxmox OS itself. 2.) a 512GB drive for the images running in Proxmox. Therefore, I left UGOS on the (non-removable) drive and disabled this drive in the BIOS.
+
 USB stick (min. 4 GB) for the Proxmox installer
 Proxmox VE ISO
 Rufus (Windows) or balenaEtcher (cross-platform) to write the ISO to USB
